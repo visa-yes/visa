@@ -1,0 +1,12 @@
+{
+  "manifest_version": 3,
+  "name": "OSHOK — Global Visa Companion",
+  "version": "0.1.0",
+  "description": "IITian-led open-source visa route finder and academic deadline companion.",
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "OSHOK Visa Companion"
+  },
+  "homepage_url": "https://oshok.org/extension",
+  "minimum_chrome_version": "110"
+}
