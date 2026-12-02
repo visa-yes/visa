@@ -1,12 +1,133 @@
-const html = `<!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="OSHOK is an independent open-source initiative for fair access to international academic mobility."><title>OSHOK.org | Equal Access. Global Opportunities.</title><style>
-:root{color-scheme:light;font-family:system-ui,sans-serif;color:#17333a;background:#f8faf8}*{box-sizing:border-box}body{margin:0}a{color:#075d53;text-underline-offset:4px}a:focus-visible{outline:3px solid #146c62;outline-offset:4px}.wrap{max-width:1100px;margin:auto;padding:0 24px}header{border-bottom:1px solid #dbe5df}nav{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;padding:24px 0}nav strong{font-size:24px;letter-spacing:-.06em}.hero{padding:76px 0 52px;max-width:850px}.label{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.12em;color:#075d53}h1{font-size:clamp(42px,7.5vw,84px);line-height:1.03;letter-spacing:-.055em;margin:18px 0}p{line-height:1.65} .lead{font-size:clamp(18px,2.2vw,23px);max-width:700px;color:#42585b}.button{display:inline-block;background:#075d53;color:white;text-decoration:none;padding:14px 20px;border-radius:7px;font-weight:600;margin:8px 12px 8px 0}.secondary{background:transparent;color:#075d53;border:1px solid #075d53}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:16px;margin:18px 0 40px}.card{border:1px solid #dbe5df;background:white;border-radius:12px;padding:22px}.card h3{margin:0;font-size:19px}.card p{color:#42585b}.notice{border-left:3px solid #075d53;padding:12px 20px;background:#eaf3ef;border-radius:4px;margin:20px 0 42px}section h2{font-size:28px;letter-spacing:-.035em}footer{border-top:1px solid #dbe5df;color:#42585b;padding:24px 0;font-size:14px}
-</style></head><body><header><nav class="wrap"><strong>OSHOK.org</strong><a href="https://github.com/visa-yes/visa">Open-source repository</a></nav></header><main class="wrap"><div class="hero"><p class="label">Independent · Open source · Foundation preview</p><h1>Equal access.<br>Global opportunities.</h1><p class="lead">No student should lose an international academic opportunity because of unfair access to visa appointment information.</p><a class="button" href="#resources">Find official resources</a><a class="button secondary" href="https://github.com/visa-yes/visa">Contribute on GitHub</a></div><section aria-labelledby="mission"><h2 id="mission">What we are building</h2><div class="cards"><article class="card"><h3>Official visa information</h3><p>A transparent directory of official sources, visa guidance and published waiting times.</p></article><article class="card"><h3>Student-first alerts</h3><p>Planned opt-in updates from authorized sources, with clear timestamps and provenance.</p></article><article class="card"><h3>Fair access</h3><p>Provider-approved booking assistance only. No resale, paid priority or unauthorized access.</p></article></div></section><section id="resources"><h2>Official resources</h2><div class="cards"><article class="card"><h3>United States</h3><p>Published visa waiting times, not live appointment availability.</p><a href="https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/global-visa-wait-times.html">Department of State</a></article><article class="card"><h3>Fraud prevention</h3><p>Official guidance on protecting yourself against visa fraud.</p><a href="https://www.vfsglobal.com/en/donotfallforfraud/">VFS Global</a></article></div></section><aside class="notice"><strong>Foundation release v0.1</strong><p>This is an informational preview. Live monitoring, alerts and booking are not yet available. We do not collect passport data or visa credentials. OSHOK is not affiliated with any government, visa provider or university.</p></aside></main><footer><div class="wrap">OSHOK.org · Built for students. Powered by open source. · <a href="https://github.com/visa-yes/visa">Project source</a></div></footer></body></html>`;
-export default { async fetch(request) {
-const path = new URL(request.url).pathname;
-const headers = {"content-type":"text/html; charset=utf-8","x-content-type-options":"nosniff","referrer-policy":"strict-origin-when-cross-origin","content-security-policy":"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'none'","cache-control":"public, max-age=300"};
-if (!["GET","HEAD"].includes(request.method)) return new Response(null,{status:405,headers:{allow:"GET, HEAD"}});
-if(path === "/health") return new Response(request.method === "HEAD" ? null : JSON.stringify({status:"ok",version:"0.1.0",liveBooking:false,liveAlerts:false}),{headers:{"content-type":"application/json","cache-control":"no-store","x-content-type-options":"nosniff"}});
-if(path !== "/") return new Response(request.method === "HEAD" ? null : "Not found",{status:404,headers:{"content-type":"text/plain; charset=utf-8"}});
-return new Response(request.method === "HEAD" ? null : html,{headers});
-}};
+const routes = {
+  "bulgaria": {
+    "title": "Bulgaria",
+    "tag": "December priority",
+    "flag": "🇧🇬",
+    "route": "India → Bulgaria",
+    "summary": "For research visits, internships, projects and study in Bulgaria.",
+    "steps": [
+      "Confirm the visa category with your host and Bulgarian authorities. Short-stay C and long-stay D routes have different requirements.",
+      "Check the official Bulgaria VFS India portal for the correct category and available application centre.",
+      "Ask your university for an updated invitation and flexibility if the start date is at risk."
+    ],
+    "links": [
+      [
+        "Bulgaria MFA — India guidance",
+        "https://www.mfa.bg/en/embassyinfo/india"
+      ],
+      [
+        "Official VFS India — Bulgaria",
+        "https://visa.vfsglobal.com/ind/en/bgr"
+      ],
+      [
+        "Bulgaria visa rules",
+        "https://www.mfa.bg/en/services-travel/consular-services/travel-bulgaria/visa-bulgaria"
+      ]
+    ]
+  },
+  "usa": {
+    "title": "United States",
+    "tag": "Priority route",
+    "flag": "🇺🇸",
+    "route": "India → United States",
+    "summary": "For study, exchange, internships and academic research.",
+    "steps": [
+      "Confirm the visa category with your sponsor; an approved J-1 exchange internship is different from F/M study.",
+      "Use the official visa wizard and follow the embassy's appointment instructions.",
+      "Check published interview wait times; these are estimates, not live slots or processing guarantees."
+    ],
+    "links": [
+      [
+        "Official visa wizard",
+        "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/wizard.html"
+      ],
+      [
+        "J visa / exchange guidance",
+        "https://travel.state.gov/content/travel/en/us-visas/study/exchange.html"
+      ],
+      [
+        "F/M student visa guidance",
+        "https://travel.state.gov/content/travel/en/us-visas/study/student-visa.html"
+      ],
+      [
+        "Official global visa wait times",
+        "https://travel.state.gov/content/travel/en/us-visas/visa-information-resources/global-visa-wait-times.html"
+      ]
+    ]
+  },
+  "uae-bulgaria": {
+    "title": "Dubai / UAE → Bulgaria",
+    "tag": "Eligibility check",
+    "flag": "🇦🇪",
+    "route": "UAE → Bulgaria",
+    "summary": "Check the difference between airport transit, a visit to the UAE and applying as a UAE resident.",
+    "steps": [
+      "If merely transiting through Dubai, verify transit and entry requirements with your airline and UAE authorities; the Bulgarian visa must be appropriate for your destination.",
+      "Do not travel to Dubai solely to secure a Bulgarian appointment unless the consulate confirms jurisdiction and eligibility in writing.",
+      "For an eligible UAE-based applicant, short-stay C applications are generally handled through VFS UAE; long-stay D appointments follow the Dubai consulate's official instructions."
+    ],
+    "links": [
+      [
+        "Bulgarian Consulate in Dubai",
+        "https://www.mfa.bg/en/embassies/uaegc"
+      ],
+      [
+        "Official VFS UAE — Bulgaria",
+        "https://visa.vfsglobal.com/are/en/bgr/"
+      ],
+      [
+        "Bulgaria visa rules",
+        "https://www.mfa.bg/en/services-travel/consular-services/travel-bulgaria/visa-bulgaria"
+      ],
+      [
+        "UAE Ministry of Foreign Affairs",
+        "https://www.mofa.gov.ae/"
+      ]
+    ]
+  },
+  "latvia": {
+    "title": "Latvia",
+    "tag": "Student route",
+    "flag": "🇱🇻",
+    "route": "India → Latvia",
+    "summary": "For academic visits, research and longer study programmes.",
+    "steps": [
+      "Confirm short-stay or national visa/residence requirements with the host and official authorities.",
+      "Latvia's embassy guidance for study visa submissions in India directs applicants to VFS and lists its appointment call centre.",
+      "For a long-stay study route, ask the host whether residence approval is needed before submission."
+    ],
+    "links": [
+      [
+        "Latvia Embassy — student guidance",
+        "https://www2.mfa.gov.lv/en/newdelhi/consular-section/applying-for-a-long-stay-visa/students"
+      ],
+      [
+        "Latvia Embassy — consular information",
+        "https://www2.mfa.gov.lv/en/newdelhi/consular-section"
+      ],
+      [
+        "Official VFS India — Latvia",
+        "https://visa.vfsglobal.com/ind/en/lva"
+      ]
+    ]
+  }
+};
+function assess(key,date,mode,now){
+if(!Object.prototype.hasOwnProperty.call(routes,key))return null;
+if(!/^\d{4}-\d{2}-\d{2}$/.test(date))return null;
+const d=Date.parse(date+"T00:00:00Z");
+if(!Number.isFinite(d)||new Date(d).toISOString().slice(0,10)!==date)return null;
+const days=Math.round((d-Date.parse(now+"T00:00:00Z"))/86400000);
+let message=days<0?"The start date has passed. Contact your host about a revised date.":days<=30?"Time-sensitive: contact your host and official visa channel today. Ask about any authorized urgent process and a revised start date.": "Start the official visa process promptly and verify timelines with your host.";
+if(key==="uae-bulgaria")message+=" "+(mode==="resident"?"Confirm the consulate accepts your residence status and visa category before booking.":mode==="transit"?"Transit is not permission to lodge a visa application in Dubai. Check airline transit rules.":"Do not assume a UAE visit grants application eligibility; obtain written consular confirmation before travel.");
+return {days,message};
+}
+
+const version="0.2.0", reviewed="2026-12-02";
+const css=`*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f5f7f4;color:#163337;font:16px/1.6 system-ui,sans-serif}a{color:#075e54;text-underline-offset:4px}a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #de9740;outline-offset:4px}.wrap{width:min(1120px,calc(100% - 40px));margin:auto}header{background:#fff;border-bottom:1px solid #dce5df}nav{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:20px 0}nav a{font-weight:650;text-decoration:none}.brand{font-size:26px;letter-spacing:-1.5px;color:#163337}.navlinks{display:flex;gap:20px;flex-wrap:wrap;font-size:14px}.hero{background:#0b3937;color:#f7faf5;padding:66px 0 52px}.hero p{max-width:740px;color:#d2e7dc;font-size:19px}.hero .eyebrow{color:#a7dbbe;font-size:12px}.hero h1{font-size:clamp(43px,7vw,76px);line-height:1.03;letter-spacing:-.055em;margin:15px 0 20px;max-width:850px}.eyebrow{font-size:12px;letter-spacing:1.5px;text-transform:uppercase;font-weight:750;color:#176b5e}.btn{display:inline-block;background:#0a6155;color:white;padding:12px 19px;border-radius:7px;font-weight:700;text-decoration:none;border:0;cursor:pointer;font:inherit;font-weight:700}.hero .btn{background:#d0e9a3;color:#18382b}.hero .secondary{background:transparent;border:1px solid #8daea1;color:white;margin-left:8px}.section{padding:34px 0}h2{font-size:29px;line-height:1.2;letter-spacing:-.035em}h3{font-size:22px;line-height:1.2;letter-spacing:-.025em}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,245px),1fr));gap:16px}.card{background:white;border:1px solid #dce5df;border-radius:13px;padding:22px;display:flex;flex-direction:column;align-items:flex-start}.card h3{margin:10px 0 3px}.card p{color:#506462}.card a{margin-top:auto;font-weight:700}.flag{font-size:30px}.tag{font-size:12px;background:#e9f3e6;color:#17594c;border-radius:5px;padding:4px 8px;font-weight:700}.urgent{background:#fff3d9;border:1px solid #ebd59a;border-radius:12px;padding:20px;margin-top:25px}.muted{color:#516765;font-size:14px}.panel{background:white;border:1px solid #dce5df;border-radius:13px;padding:25px;margin:18px 0}form{display:grid;gap:15px;max-width:620px}label{font-weight:650;display:block}input,select{width:100%;padding:10px;border:1px solid #9cb3aa;border-radius:6px;background:white;font:inherit;margin-top:4px}footer{border-top:1px solid #dce5df;padding:25px 0;color:#516765;font-size:14px}.list li{margin-bottom:14px}.status{font-size:13px;font-weight:650;color:#506462}.skip{position:absolute;left:-1000px}.skip:focus{left:15px;top:10px;background:white;padding:10px;z-index:2}`;
+function page(title,body){return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="description" content="IITian-led open-source initiative for fair access to global academic opportunities."><title>'+title+' | OSHOK.org</title><style>'+css+'</style></head><body><a class="skip" href="#main">Skip to content</a><header><nav class="wrap"><a class="brand" href="/">OSHOK.org</a><div class="navlinks"><a href="/visa">Visa tools</a><a href="/planner">Deadline planner</a><a href="/status">Status</a><a href="https://github.com/visa-yes/visa">GitHub ↗</a></div></nav></header><main id="main">'+body+'</main><footer><div class="wrap"><strong>OSHOK.org</strong> · An independent IITian-led open-source initiative for students everywhere.<br>Not affiliated with or endorsed by any IIT, government, embassy or visa provider. <a href="https://github.com/visa-yes/visa">Open source</a> · <a href="/api/v1/routes">Public data API</a></div></footer></body></html>';}
+function cards(){return Object.entries(routes).map(([k,r])=>'<article class="card"><span class="flag" aria-hidden="true">'+r.flag+'</span><span class="tag">'+r.tag+'</span><h3>'+r.title+'</h3><span class="muted">'+r.route+'</span><p>'+r.summary+'</p><a href="/visa/'+k+'">Open route guide →</a></article>').join("");}
+function routePage(key){const r=routes[key];return page(r.title,'<div class="wrap section"><a href="/visa">← All routes</a><p class="eyebrow">'+r.tag+' · '+r.route+'</p><h2>'+r.title+'</h2><p>'+r.summary+'</p><div class="panel"><h3>What to do next</h3><ol class="list">'+r.steps.map(s=>'<li>'+s+'</li>').join('')+'</ol><a class="btn" href="/planner?route='+key+'">Plan your deadline</a></div><div class="panel"><h3>Official sources</h3><ul class="list">'+r.links.map(l=>'<li><a href="'+l[1]+'">'+l[0]+' ↗</a></li>').join('')+'</ul><p class="muted">Source review: '+reviewed+'. Follow the latest official instructions. Automation permission: not established. No live slot data or guaranteed appointment.</p></div></div>');}
+function planner(params){const key=params.get("route")||"bulgaria", date=params.get("date")||"", mode=params.get("mode")||"unknown", result=date?assess(key,date,mode,new Date().toISOString().slice(0,10)):null;return page("Deadline planner",'<div class="wrap section"><p class="eyebrow">Student tools / 01</p><h2>Academic deadline planner</h2><p>Get a practical next-step plan. This is not a visa eligibility decision or processing-time forecast.</p><div class="panel"><form method="get" action="/planner"><label>Destination route<select name="route">'+Object.entries(routes).map(([k,r])=>'<option value="'+k+'"'+(key===k?' selected':'')+'>'+r.route+'</option>').join('')+'</select></label><label>Programme start date<input name="date" type="date" required value="'+(/^\d{4}-\d{2}-\d{2}$/.test(date)?date:'')+'"></label><label>For UAE route only<select name="mode">'+[["unknown","Not sure / visitor"],["resident","UAE resident"],["transit","Airport transit only"]].map(([k,v])=>'<option value="'+k+'"'+(mode===k?' selected':'')+'>'+v+'</option>').join('')+'</select></label><button class="btn">Generate my action plan</button></form><p class="muted">No account or identity required. The selected route and date are sent in the URL; do not enter personal identifiers.</p></div>'+(result?'<div class="urgent"><h3>'+ (result.days>=0?result.days+' days until programme start':'Programme start date passed')+'</h3><p>'+result.message+'</p><a href="/visa/'+key+'">Open official route guide →</a></div>':date?'<p>Enter a valid route and calendar date.</p>':'')+'</div>');}
+function home(){return page("Equal access. Global opportunities.",'<section class="hero"><div class="wrap"><p class="eyebrow">Independent • IITian-led • Open source</p><h1>Talent should cross borders. Barriers should not.</h1><p>Built by IITians for students everywhere. Find reliable visa guidance, navigate academic deadlines, and access official appointment channels without paid priority or slot resellers.</p><a class="btn" href="/visa">Explore visa tools</a><a class="btn secondary" href="https://github.com/visa-yes/visa">Contribute ↗</a></div></section><div class="wrap"><aside class="urgent"><strong>December 2026 focus: Bulgaria</strong><p>Travelling for an internship or research project this month? Start with the official Bulgaria route and your academic deadline plan.</p><a href="/visa/bulgaria">Bulgaria guide →</a> · <a href="/planner?route=bulgaria">Plan your deadline →</a></aside><section class="section"><p class="eyebrow">Four initial routes</p><h2>Find your next step</h2><div class="grid">'+cards()+'</div></section><section class="section"><h2>Fair access, by design</h2><div class="grid"><article class="card"><h3>Official first</h3><p>Source-linked guidance, with clear limits and review dates.</p></article><article class="card"><h3>Student first</h3><p>Free tools, no paid priority, no fake identities and no slot resale.</p></article><article class="card"><h3>Open collaboration</h3><p>Public code, transparent roadmap and contributions from around the world.</p></article></div><p class="status">Foundation release '+version+' · Route guides and planner available. Live alerts and booking are not active.</p></section></div>');}
+export default {async fetch(request){const u=new URL(request.url),p=u.pathname.replace(/\/$/,"")||"/",head=request.method==="HEAD";const headers={"content-type":"text/html; charset=utf-8","x-content-type-options":"nosniff","referrer-policy":"no-referrer","content-security-policy":"default-src 'none'; style-src 'unsafe-inline'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'","cache-control":"public, max-age=120"};if(!["GET","HEAD"].includes(request.method))return new Response(null,{status:405,headers:{allow:"GET, HEAD"}});if(p==="/health"||p==="/api/v1/routes"){const data=p==="/health"?{status:"ok",version,liveBooking:false,liveAlerts:false}:{version,reviewed,automation:"not-authorized-or-verified",routes};return new Response(head?null:JSON.stringify(data,null,2),{headers:{"content-type":"application/json; charset=utf-8","cache-control":"no-store","x-content-type-options":"nosniff","access-control-allow-origin":"*"}});}let body,status=200;if(p==="/")body=home();else if(p==="/visa")body=page("Visa tools",'<div class="wrap section"><p class="eyebrow">Official-source directory</p><h2>Visa route guides</h2><div class="grid">'+cards()+'</div></div>');else if(p==="/planner"){body=planner(u.searchParams);headers["cache-control"]="no-store";}else if(p==="/status")body=page("Status",'<div class="wrap section"><h2>Service status</h2><div class="panel"><p>Release '+version+'</p><p>Route directory and deadline planner: available.</p><p>Live slot monitoring, notification delivery and automated booking: not enabled. Provider permissions have not been verified.</p><p>Sources reviewed '+reviewed+'.</p></div></div>');else if(p.startsWith("/visa/")&&Object.prototype.hasOwnProperty.call(routes,p.slice(6)))body=routePage(p.slice(6));else{status=404;body=page("Not found",'<div class="wrap section"><h2>Page not found</h2><a href="/">Return home</a></div>');}return new Response(head?null:body,{status,headers});}};
